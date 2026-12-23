@@ -1,0 +1,14 @@
+{
+  "requirement_id": "REQ001",
+  "title": "Retrieve a post by ID",
+  "description": "The REST API should allow users to retrieve an existing post using its unique identifier and return an appropriate response when the post does not exist.",
+  "acceptance_criteria": [
+    "A GET request to /posts/1 must return HTTP 200.",
+    "The response must contain id, userId, title and body fields.",
+    "The returned post ID must match the requested ID.",
+    "A request for a nonexistent post must return HTTP 404.",
+    "A request for post ID 0 must return HTTP 404.",
+    "A request for post ID 100 must return HTTP 200.",
+    "A request for post ID 101 must return HTTP 404."
+  ]
+}

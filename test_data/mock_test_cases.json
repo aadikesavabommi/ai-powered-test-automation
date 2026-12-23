@@ -1,0 +1,69 @@
+{
+  "requirement": "Retrieve a post by ID",
+  "test_cases": [
+    {
+      "test_id": "TC001",
+      "requirement_id": "REQ001",
+      "title": "Retrieve an existing post",
+      "description": "Verify that post ID 1 is returned with the expected response values.",
+      "category": "positive",
+      "priority": "high",
+      "method": "GET",
+      "endpoint": "/posts/1",
+      "expected_status": 200,
+      "expected_response": {
+        "id": 1,
+        "userId": 1,
+        "title": "sunt aut facere repellat provident occaecati excepturi optio reprehenderit",
+        "body": "quia et suscipit\nsuscipit recusandae consequuntur expedita et cum\nreprehenderit molestiae ut ut quas totam\nnostrum rerum est autem sunt rem eveniet architecto"
+      }
+    },
+    {
+      "test_id": "TC002",
+      "requirement_id": "REQ001",
+      "title": "Retrieve a nonexistent post",
+      "description": "Verify that requesting a nonexistent post returns HTTP 404.",
+      "category": "negative",
+      "priority": "high",
+      "method": "GET",
+      "endpoint": "/posts/99999",
+      "expected_status": 404
+    },
+    {
+      "test_id": "TC003",
+      "requirement_id": "REQ001",
+      "title": "Validate lower boundary",
+      "description": "Verify that post ID zero is rejected with HTTP 404.",
+      "category": "boundary",
+      "priority": "medium",
+      "method": "GET",
+      "endpoint": "/posts/0",
+      "expected_status": 404
+    },
+    {
+      "test_id": "TC004",
+      "requirement_id": "REQ001",
+      "title": "Validate upper valid boundary",
+      "description": "Verify that the last available post is returned successfully.",
+      "category": "boundary",
+      "priority": "high",
+      "method": "GET",
+      "endpoint": "/posts/100",
+      "expected_status": 200,
+      "expected_response": {
+        "id": 100
+      }
+    },
+    {
+      "test_id": "TC005",
+      "requirement_id": "REQ001",
+      "title": "Validate upper invalid boundary",
+      "description": "Verify that a post ID immediately above the valid range returns HTTP 404.",
+      "category": "boundary",
+      "priority": "medium",
+      "method": "GET",
+      "endpoint": "/posts/101",
+      "expected_status": 404
+    }
+  ]
+}

@@ -221,3 +221,35 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local environment and API credentials
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Virtual environment
+venv/
+
+# Generated reports and logs
+reports/
+logs/
+*.log
+
+# Local SQLite databases
+*.db
+*.sqlite
+*.sqlite3
+*.db-*
+*.sqlite-*
+*.sqlite3-*
+
+# Code coverage reports
+.coverage
+htmlcov/
+coverage.xml
+
+# Python and test caches
+__pycache__/
+.pytest_cache/
+*.pyc

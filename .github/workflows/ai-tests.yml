@@ -1,0 +1,79 @@
+name: AI Test Automation CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  automated-tests:
+    name: Smoke, Regression and Coverage
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    env:
+      AI_MODE: mock
+      API_BASE_URL: https://jsonplaceholder.typicode.com
+      REQUEST_TIMEOUT: "15"
+      DATABASE_PATH: storage/ci_results.db
+      LOG_LEVEL: INFO
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      - name: Create report directories
+        run: mkdir -p reports logs
+
+      - name: Run smoke tests
+        run: |
+          python -m pytest -m smoke -v \
+            --html=reports/smoke_report.html \
+            --self-contained-html
+
+      - name: Run regression tests and coverage
+        run: |
+          python -m pytest -m regression -v \
+            --cov=ai \
+            --cov=core \
+            --cov=models \
+            --cov=storage \
+            --cov=config \
+            --cov=prompts \
+            --cov=dashboard \
+            --cov=app \
+            --cov-branch \
+            --cov-fail-under=90 \
+            --cov-report=term-missing \
+            --cov-report=html \
+            --cov-report=xml \
+            --html=reports/regression_report.html \
+            --self-contained-html
+
+      - name: Upload test reports and coverage
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: ai-test-results
+          path: |
+            reports/
+            logs/
+            htmlcov/
+            coverage.xml
+          retention-days: 30
